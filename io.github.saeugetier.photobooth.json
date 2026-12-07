@@ -253,7 +253,7 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.qt.io/official_releases/qt/6.9/6.9.3/submodules/qtvirtualkeyboard-everywhere-src-6.9.3.tar.xz",
+                    "url": "https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtvirtualkeyboard-everywhere-src-6.9.3.tar.xz",
                     "sha256": "a1a0d5c91c9e7fe608867718c152272feae8560d920effa59c2c84b6dd415534"
                 }
             ],

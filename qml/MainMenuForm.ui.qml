@@ -16,13 +16,16 @@ Item {
     property alias collageSelector: collageSelector
     property alias iconModel: collageSelector.iconModel
     property alias galleryButton: galleryButton
+    property alias cameraButton: cameraButton
+    property bool singleCollage: iconModel && iconModel.count === 1
 
     CollageSelector {
         id: collageSelector
         x: 0
         y: 0
         height: parent.height
-        width: 300
+        width: element.singleCollage ? 0 : 300
+        visible: !element.singleCollage
     }
 
     Image {
@@ -133,12 +136,55 @@ Item {
 
     DropShadow {
         anchors.fill: collageSelector
+        visible: collageSelector.visible
         horizontalOffset: 3
         verticalOffset: 0
         radius: 8.0
         samples: 17
         color: "#80000000"
         source: collageSelector
+    }
+
+    ToolButton {
+        id: cameraButton
+        anchors.centerIn: parent
+        width: 190
+        height: 190
+        text: "\uE801"
+        font.family: "fontello"
+        font.pixelSize: width
+        visible: element.singleCollage && element.state !== "IconSelected"
+        opacity: 1
+        Accessible.name: cameraLabel.text
+
+        layer.enabled: true
+        layer.effect: Glow {
+            color: "black"
+            samples: 20
+            spread: 0.3
+        }
+    }
+
+    Text {
+        id: cameraLabel
+        anchors.top: cameraButton.bottom
+        anchors.horizontalCenter: cameraButton.horizontalCenter
+        width: 240
+        text: qsTr("Take Photo")
+        color: "white"
+        font.family: "DejaVu Serif"
+        font.pixelSize: 32
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
+        visible: cameraButton.visible
+        opacity: cameraButton.opacity
+
+        layer.enabled: true
+        layer.effect: Glow {
+            color: "black"
+            samples: 20
+            spread: 0.3
+        }
     }
 
     ToolButton {

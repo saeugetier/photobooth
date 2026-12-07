@@ -87,6 +87,7 @@ For instructions on creating custom templates, see the [README](https://github.c
 # Basic Instructions
 
 * Type of collage can be selected in the main menu.
+* If `Collages.xml` contains only one collage template, the main menu shows a camera button instead of the template selector. Select it to go directly to the snapshot screen.
 * Settings menu can be opened in the main menu page via gears symbol. Password is "0815" if enabled.
 * During snapshot (after selecting a collage type) a live preview is shown. The shutter button will trigger a countdown. AI background removal can be enabled via Snapshot Settings.
 * A preview of the taken photo is displayed after snapshot. The photo can be confirmed or discarded. Effects can be applied to the photo via wizard menu.

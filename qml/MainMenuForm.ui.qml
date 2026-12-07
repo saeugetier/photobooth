@@ -148,13 +148,13 @@ Item {
     ToolButton {
         id: cameraButton
         anchors.centerIn: parent
-        width: 150
-        height: 150
+        width: 190
+        height: 190
         text: "\uE801"
         font.family: "fontello"
         font.pixelSize: width
         visible: element.singleCollage && element.state !== "IconSelected"
-        opacity: 0.7
+        opacity: 1
         Accessible.name: cameraLabel.text
 
         layer.enabled: true
@@ -173,7 +173,7 @@ Item {
         text: qsTr("Take Photo")
         color: "white"
         font.family: "DejaVu Serif"
-        font.pixelSize: 28
+        font.pixelSize: 32
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
         visible: cameraButton.visible

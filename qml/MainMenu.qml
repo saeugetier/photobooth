@@ -40,6 +40,14 @@ MainMenuForm {
         collageSelected()
     }
 
+    cameraButton.onClicked:
+    {
+        var icon = iconModel.getIcon(0)
+        selectedCollageName = icon.name
+        collageIsPrintable = icon.printable
+        collageSelected()
+    }
+
     galleryButton.onClicked:
     {
         galleryEnter()

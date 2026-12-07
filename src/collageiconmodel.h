@@ -42,6 +42,7 @@ public:
     QHash<int, QByteArray> roleNames() const override;
     void clear();
     Q_INVOKABLE QString getIconName(int index);
+    Q_INVOKABLE QVariantMap getIcon(int row) const;
     bool showPrintable() const;
     Q_INVOKABLE void setShowPrintable(bool printable);
 signals:

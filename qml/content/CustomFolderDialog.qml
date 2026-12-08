@@ -16,6 +16,7 @@ Dialog {
     property url currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
     property bool selectFiles: false
     property url selectedFile: ""
+    onCurrentFolderChanged: root.selectedFile = ""
     property var nameFilters: ["*"]
 
     signal canceled()

@@ -145,7 +145,7 @@ Item {
         width: parent.width * 0.7 * sizeScale
         fillMode: Image.PreserveAspectFit
         cache: false
-        visible: status === Image.Ready
+        visible: status === Image.Ready && element.state !== "IconSelected"
     }
 
     DropShadow {

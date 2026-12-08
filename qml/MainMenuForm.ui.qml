@@ -11,6 +11,7 @@ Item {
     property alias settingsButton: settingsButton
     property alias collageRenderer: collageRenderer
     property alias backButton: backButton
+    property alias logoImage: logoImage
     property alias continueButton: continueButton
     property alias imageSlider: imageSlider
     property alias collageSelector: collageSelector
@@ -132,6 +133,19 @@ Item {
 
             visible: false
         }
+    }
+
+    Image {
+        id: logoImage
+        property real sizeScale: applicationSettings.logoSize === "small" ? 1 / 3 : applicationSettings.logoSize === "medium" ? 2 / 3 : 1
+        anchors.top: parent.top
+        anchors.topMargin: 10
+        anchors.horizontalCenter: background.horizontalCenter
+        height: parent.height * 0.3 * sizeScale
+        width: parent.width * 0.7 * sizeScale
+        fillMode: Image.PreserveAspectFit
+        cache: false
+        visible: status === Image.Ready
     }
 
     DropShadow {

@@ -58,6 +58,8 @@ MainMenuForm {
         state = "IconNotSelected"
     }
 
+    logoImage.source: applicationSettings.logoPath
+
     imageSlider.model: folderModel //Utils.shuffle(folderModel)
 
     onScrollPositionChanged:

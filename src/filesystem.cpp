@@ -67,6 +67,44 @@ QUrl FileSystem::findFile(QString filename, QList<QUrl> searchPaths, bool search
     return file;
 }
 
+QUrl FileSystem::copyFileToDataDir(const QUrl &source, const QString &baseName)
+{
+    if(baseName.isEmpty() || baseName.contains(QRegularExpression("[/\\\\*?\\[\\]]")))
+    {
+        qDebug() << "Filesystem Error: invalid target base name: " << baseName;
+        return QUrl();
+    }
+
+    const QString sourcePath = source.isLocalFile() ? source.toLocalFile() : source.toString();
+    const QFileInfo info(sourcePath);
+    if(!info.isFile())
+    {
+        qDebug() << "Filesystem Error: file does not exist: " << sourcePath;
+        return QUrl();
+    }
+
+    const QString dirPath = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    if(!QDir().mkpath(dirPath))
+    {
+        qDebug() << "Filesystem Error: Could not create folder: " << dirPath;
+        return QUrl();
+    }
+
+    const QString targetPath = dirPath + "/" + baseName + "." + info.suffix().toLower();
+
+    // remove previous files with the same base name (any extension)
+    const QStringList oldFiles = QDir(dirPath).entryList({baseName + ".*"}, QDir::Files);
+    for(const QString &old : oldFiles)
+        QFile::remove(dirPath + "/" + old);
+
+    if(!QFile::copy(sourcePath, targetPath))
+    {
+        qDebug() << "Filesystem Error: Could not copy file to " << targetPath;
+        return QUrl();
+    }
+    return QUrl::fromLocalFile(targetPath);
+}
+
 QString FileSystem::getImagePath()
 {
     QSettings settings("saeugetier", "qtbooth");

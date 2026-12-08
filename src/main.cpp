@@ -139,8 +139,8 @@ int main(int argc, char *argv[])
 
     FileSystem fileSystem;
     TranslationHelper translationHelper;
-    QQmlApplicationEngine engine;
     System system;
+    QQmlApplicationEngine engine;
     engine.addImportPath("qrc:///");
     engine.rootContext()->setContextProperty("translation", &translationHelper);
     engine.rootContext()->setContextProperty("filesystem", &fileSystem);

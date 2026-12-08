@@ -290,6 +290,8 @@ ApplicationWindow {
         property url logoPath: ""
         property string logoSize: "medium"
 
+        onPasswordChanged: flow.mainMenu.settingsPinCode = password
+
         Component.onCompleted:
         {
             flow.settingsMenu.printerEnabled.checked = printEnable

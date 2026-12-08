@@ -262,6 +262,10 @@
 <context>
     <name>SettingsMenu</name>
     <message>
+        <source>New PIN:</source>
+        <translation>Nuovo PIN:</translation>
+    </message>
+    <message>
         <location filename="qml/SettingsMenu.qml" line="214"/>
         <source>Select Pictures Folder</source>
         <translation>Seleziona cartella foto</translation>
@@ -280,6 +284,10 @@
 </context>
 <context>
     <name>SettingsMenuForm.ui</name>
+    <message>
+        <source>Change Settings PIN</source>
+        <translation>Modifica PIN delle impostazioni</translation>
+    </message>
     <message>
         <location filename="qml/SettingsMenuForm.ui.qml" line="54"/>
         <source>Settings</source>
@@ -523,6 +531,10 @@
 </context>
 <context>
     <name>SettingsPasswordForm.ui</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
     <message>
         <location filename="qml/SettingsPasswordForm.ui.qml" line="20"/>
         <source>Password: </source>

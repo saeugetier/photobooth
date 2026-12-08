@@ -154,6 +154,12 @@ ApplicationWindow {
             applicationSettings.cameraName = settingsMenu.comboBoxCamera.currentValue
         }
 
+        settingsMenu.comboBoxLogoSize.onActivated:
+        {
+            applicationSettings.logoSize = String(settingsMenu.comboBoxLogoSize.currentValue)
+            applicationSettings.sync()
+        }
+
         settingsMenu.switchEnableSettingsPassword.onCheckedChanged:
         {
             applicationSettings.enableSettingsPassword = settingsMenu.switchEnableSettingsPassword.checked
@@ -281,6 +287,8 @@ ApplicationWindow {
         property bool gpioCameraWakeupEnabled: false
         property int gpioCameraWakeupLine: -1
         property int gpioCameraWakeupDelayMs: 100
+        property url logoPath: ""
+        property string logoSize: "medium"
 
         Component.onCompleted:
         {
@@ -296,6 +304,13 @@ ApplicationWindow {
             flow.collageMenu.multiplePrints = multiplePrints
             flow.snapshotMenu.hideSnapshotSettingsPane = disableSnapshotSettingsPane
             flow.imagePreview.effectButton.visible = !disableEffectPopup
+
+            var logoSizeIndex = flow.settingsMenu.comboBoxLogoSize.indexOfValue(logoSize)
+            if (logoSizeIndex < 0)
+            {
+                logoSizeIndex = flow.settingsMenu.comboBoxLogoSize.indexOfValue("medium")
+            }
+            flow.settingsMenu.comboBoxLogoSize.currentIndex = logoSizeIndex
 
             // GPIO settings
             flow.settingsMenu.switchEnableGpio.checked = gpioEnabled

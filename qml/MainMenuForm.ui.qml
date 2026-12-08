@@ -142,7 +142,7 @@ Item {
         anchors.topMargin: 10
         anchors.horizontalCenter: background.horizontalCenter
         height: parent.height * 0.3 * sizeScale
-        width: parent.width * 0.7 * sizeScale
+        width: background.width * 0.7 * sizeScale
         fillMode: Image.PreserveAspectFit
         cache: false
         visible: status === Image.Ready && element.state !== "IconSelected"

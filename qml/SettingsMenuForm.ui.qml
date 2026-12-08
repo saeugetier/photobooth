@@ -146,48 +146,6 @@ Item {
                             }
                         }
 
-                        RowLayout {
-                            spacing: 10
-                            Label {
-                                text: qsTr("Logo: ")
-                            }
-                            Label {
-                                Layout.fillWidth: true
-                                elide: Text.ElideMiddle
-                                text: applicationSettings.logoPath
-                            }
-                            Button {
-                                id: buttonClearLogo
-                                text: qsTr("Remove")
-                                enabled: applicationSettings.logoPath.toString() !== ""
-                            }
-                            Button {
-                                id: buttonSelectLogo
-                                text: qsTr("Browse")
-                            }
-                        }
-
-                        RowLayout {
-                            spacing: 10
-                            Label {
-                                text: qsTr("Logo size:")
-                            }
-                            Item {
-                                Layout.fillWidth: true
-                            }
-                            ComboBox {
-                                id: comboBoxLogoSize
-                                Layout.preferredWidth: 180
-                                textRole: "text"
-                                valueRole: "value"
-                                model: [
-                                    { text: qsTr("Small"), value: "small" },
-                                    { text: qsTr("Medium"), value: "medium" },
-                                    { text: qsTr("Big"), value: "big" }
-                                ]
-                            }
-                        }
-
                         Button {
                             id: buttonCopyPhotos
                             text: qsTr("Copy photos to removable disk")
@@ -511,6 +469,53 @@ Item {
                             ComboBox {
                                 id: comboBoxLanguages
                                 model: translation.languages
+                            }
+                        }
+
+                        ToolSeparator {
+                            orientation: Qt.Horizontal
+                            Layout.fillWidth: true
+                        }
+
+                        RowLayout {
+                            spacing: 10
+                            Label {
+                                text: qsTr("Logo: ")
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                elide: Text.ElideMiddle
+                                text: applicationSettings.logoPath
+                            }
+                            Button {
+                                id: buttonClearLogo
+                                text: qsTr("Remove")
+                                enabled: applicationSettings.logoPath.toString() !== ""
+                            }
+                            Button {
+                                id: buttonSelectLogo
+                                text: qsTr("Browse")
+                            }
+                        }
+
+                        RowLayout {
+                            spacing: 10
+                            Label {
+                                text: qsTr("Logo size:")
+                            }
+                            Item {
+                                Layout.fillWidth: true
+                            }
+                            ComboBox {
+                                id: comboBoxLogoSize
+                                Layout.preferredWidth: 180
+                                textRole: "text"
+                                valueRole: "value"
+                                model: [
+                                    { text: qsTr("Small"), value: "small" },
+                                    { text: qsTr("Medium"), value: "medium" },
+                                    { text: qsTr("Big"), value: "big" }
+                                ]
                             }
                         }
 

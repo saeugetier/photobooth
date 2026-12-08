@@ -1,0 +1,29 @@
+site_name: Photobooth
+site_description: User and developer documentation for the Photobooth application
+site_url: http://timmedia.de/photobooth/manual/
+repo_url: https://github.com/saeugetier/photobooth
+site_dir: site
+
+theme:
+  variant: classic
+  features:
+    - navigation.sections
+    - navigation.top
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Installation: installation.md
+      - First steps: first-steps.md
+  - User guide:
+      - Configuration: configuration.md
+      - Collage templates: templates.md
+      - Hardware and GPIO: hardware.md
+  - Developers:
+      - Build from source: development.md

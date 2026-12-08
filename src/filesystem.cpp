@@ -67,9 +67,9 @@ QUrl FileSystem::findFile(QString filename, QList<QUrl> searchPaths, bool search
     return file;
 }
 
-QUrl FileSystem::copyFileToDataDir(const QUrl &source, const QString &baseName)
+QUrl FileSystem::copyFileToDataDir(const QUrl &source, const QString &baseName) const
 {
-    if(baseName.isEmpty() || baseName.contains(QRegularExpression("[/\\\\*?\\[\\]]")))
+    if(baseName.isEmpty() || baseName.contains(QRegularExpression(R"([/\\*?\[\]])")))
     {
         qDebug() << "Filesystem Error: invalid target base name: " << baseName;
         return QUrl();

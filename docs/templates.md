@@ -24,7 +24,7 @@ The XML root is `<catalog version="1.0">`. Each child `<collage>` defines one la
 | `<border>` | No | None | Adds a frame around this photo. Contains one required `<file>` and may contain a `<margin>`. |
 | `<file>` under `<border>` | Yes, if `<border>` is used | Text | Border image filename. |
 | `<margin>` under `<border>` | No | Integer `top`, `left`, `right`, and `bottom` | Insets for the border image. If present, all four attributes are required. |
-| `<effectPreset>` | No | Effect resource path | Effect applied by default to this photo, for example `qrc:/shaders/posterize.qsb`. |
+| `<effectPreset>` | No | Effect resource path | Effect applied by default to this photo, for example `qrc:/shaders/posterize.frag.qsb`. |
 | `<effectSelectable>` | No | `true` or `false` | Whether the user can choose an effect for this photo. Defaults to `true`. |
 
 There are two different `<size>` elements: the one directly inside `<collage>` sets the output canvas in pixels; the one inside each `<image>` sets that photo's normalized area. Position and image-size values are floating-point fractions, not pixel values. Keep every photo rectangle, including its rotation, within the canvas.

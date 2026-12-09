@@ -2,14 +2,35 @@
 
 ## Install from Flathub
 
-Flatpak is the recommended distribution method and is available on most Linux distributions. Install and launch the application with:
+Flatpak is the recommended distribution method. First install Flatpak and add Flathub, then install Photobooth.
+
+### Debian or Ubuntu PC
+
+On Debian 10 or later, or Ubuntu 18.10 or later, open a terminal and run:
 
 ```bash
+sudo apt update
+sudo apt install flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub io.github.saeugetier.photobooth
 flatpak run io.github.saeugetier.photobooth
 ```
 
 You can also launch Photobooth from your desktop's application menu.
+
+### Raspberry Pi or Orange Pi 3B SBC
+
+On Raspberry Pi, use the official 64-bit [Raspberry Pi OS](https://www.raspberrypi.com/software/). On Orange Pi 3B, use a 64-bit Debian- or Ubuntu-based image. Both provide the `aarch64` platform required by the Flathub build. On either system, run:
+
+```bash
+sudo apt update
+sudo apt install flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub io.github.saeugetier.photobooth
+flatpak run io.github.saeugetier.photobooth
+```
+
+After installation, Photobooth is also available from the desktop application menu. For Raspberry Pi camera setup, see the next section. On other distributions, follow that distribution's Flatpak setup instructions before adding Flathub.
 
 ## Raspberry Pi camera setup
 

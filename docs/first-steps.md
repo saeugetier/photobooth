@@ -10,4 +10,6 @@ Background replacement can be enabled in Snapshot Settings using AI segmentation
 
 The settings menu is opened from the main screen. When password protection is enabled, the default PIN is `0815`; change it in the application configuration for your installation.
 
+Settings are also available from the side panel during photo capture. If that panel is missing, it has been disabled in the Main Menu settings; re-enable Snapshot Settings there. The `disableSnapshotSettingsPane` configuration value must be `false` for the panel to appear.
+
 For a video walkthrough, see the [Photobooth demonstration](https://youtu.be/yZxKuiFJEoE).

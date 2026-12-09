@@ -1,15 +1,16 @@
 # Photobooth
 
-Photobooth turns a Linux PC or Raspberry Pi into a touchscreen photo booth for capturing, styling, printing, and creating photo collages.
+Photobooth is a touch-friendly, kiosk-style application for capturing, styling, printing, and creating photo collages on Linux PCs and Raspberry Pi devices.
 
 [Install with Flatpak](flatpak+https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Download the Flatpak reference](https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Installation and setup](installation.md)
 
 ## Features
 
-- Capture with USB webcams, Raspberry Pi cameras, or DSLR and mirrorless cameras supported by GPhoto2.
-- Build photo strips and collages with customizable layouts.
-- Apply image effects and optional AI background removal.
-- Print photos and collages, then browse or reprint them from the gallery.
+- Capture with USB webcams (V4L2), Raspberry Pi cameras (libcamera), or compatible DSLR and mirrorless cameras (GPhoto2).
+- Create customizable photo strips and collages.
+- Replace backgrounds with AI segmentation or green-screen chroma key.
+- Apply selectable image-filter effects.
+- Print single photos or collages, then browse and reprint captures from the gallery.
 - Control compatible GPIO lighting from the application.
 - Runs on x86_64 Linux PCs, Raspberry Pi devices (Pi 5 recommended), and RK3566-based SBCs with NPU support
 

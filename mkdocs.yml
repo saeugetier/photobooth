@@ -1,6 +1,6 @@
 site_name: Photobooth
 site_description: User and developer documentation for the Photobooth application
-site_url: http://timmedia.de/photobooth/manual/
+site_url: http://timmedia.de/photobooth/
 repo_url: https://github.com/saeugetier/photobooth
 site_dir: site
 

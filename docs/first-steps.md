@@ -6,7 +6,7 @@
 4. Continue capturing until the collage is complete, then print it if desired.
 5. Open the Gallery from the main screen to view or print saved photos and collages again.
 
-Background removal can be enabled in Snapshot Settings. Available neural-network runtimes include ONNX (CPU), NCNN (optimized for ARM devices), and RKNN (Rockchip NPU acceleration on compatible RK3566 boards). RKNN is shown when the application build and platform support it.
+Background replacement can be enabled in Snapshot Settings using AI segmentation or green-screen chroma key. Available neural-network runtimes include ONNX (CPU), NCNN (optimized for ARM devices), and RKNN (Rockchip NPU acceleration on compatible RK3566 boards). RKNN is shown when the application build and platform support it.
 
 The settings menu is opened from the main screen. When password protection is enabled, the default PIN is `0815`; change it in the application configuration for your installation.
 

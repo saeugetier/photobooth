@@ -28,6 +28,6 @@ dtoverlay=ov5647
 
 Reboot after changing the configuration, then install and launch Photobooth as described above. Camera availability depends on the Raspberry Pi OS and libcamera versions installed on the host.
 
-Photobooth has been tested on x86_64 PCs and Raspberry Pi 3B, 4, and 5 (aarch64). A Raspberry Pi 5 is recommended for neural-network background removal.
+Photobooth has been tested on x86_64 PCs, Raspberry Pi 3B/4/5, and Orange Pi 3B (RK3566). A Raspberry Pi 5 is recommended for neural-network background removal.
 
 For a native build, see [Build from source](development.md).

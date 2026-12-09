@@ -37,22 +37,10 @@ jobs:
       - name: Build Zensical documentation
         run: zensical build
 
-      - name: Build Jekyll homepage
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./docs
-          destination: ./_jekyll_output
-
-      - name: Add documentation under /manual/
-        run: |
-          mkdir -p ./_site/manual
-          cp -R ./_jekyll_output/. ./_site/
-          cp -R ./site/. ./_site/manual/
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./_site
+          path: ./site
 
   deploy:
     permissions:

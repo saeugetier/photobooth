@@ -2,7 +2,7 @@
 
 Photobooth turns a Linux PC or Raspberry Pi into a touchscreen photo booth for capturing, styling, printing, and creating photo collages.
 
-[Install with Flatpak](flatpak+https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Download the Flatpak reference](https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Full documentation](http://timmedia.de/photobooth/manual/)
+[Install with Flatpak](flatpak+https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Download the Flatpak reference](https://dl.flathub.org/repo/appstream/io.github.saeugetier.photobooth.flatpakref) · [Installation and setup](installation.md)
 
 ## Features
 

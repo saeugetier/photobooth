@@ -41,8 +41,3 @@ To validate and generate the static site:
 zensical build
 ```
 
-## Publish on GitHub Pages
-
-The `Publish Pages` workflow builds the Jekyll site from `docs/` and adds the Zensical output below `/manual/`. The Jekyll homepage remains at the site root.
-
-In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow publishes automatically when a commit reaches `develop`.

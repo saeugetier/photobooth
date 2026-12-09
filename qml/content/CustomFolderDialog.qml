@@ -50,7 +50,6 @@ Dialog {
                     font.pixelSize: 14
                     onClicked: {
                         root.currentFolder = "file:///"
-                        folderModel.folder = root.currentFolder
                     }
                 }
 
@@ -71,7 +70,6 @@ Dialog {
                                 let segments = root.currentFolder.toString().replace("file://", "").split("/").filter(s => s.length > 0)
                                 let newPath = "/" + segments.slice(0, index + 1).join("/")
                                 root.currentFolder = "file://" + newPath
-                                folderModel.folder = root.currentFolder
 
                             }
                         }
@@ -173,7 +171,7 @@ Dialog {
                 delegate: Rectangle {
                     width: folderList.width
                     height: 48
-                    color: root.selectFiles && !model.fileIsDir && model.fileURL === root.selectedFile ? "#ddeeff" : "transparent"
+                    color: root.selectFiles && !model.fileIsDir && model.fileUrl === root.selectedFile ? "#ddeeff" : "transparent"
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
@@ -188,11 +186,9 @@ Dialog {
                         anchors.fill: parent
                         onClicked: {
                             if (model.fileIsDir) {
-                                root.currentFolder = model.fileURL
-                                root.selectedFile = ""
-                                folderModel.folder = model.fileURL
+                                root.currentFolder = model.fileUrl
                             } else if (root.selectFiles) {
-                                root.selectedFile = model.fileURL
+                                root.selectedFile = model.fileUrl
                             }
                         }
                     }

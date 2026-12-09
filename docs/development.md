@@ -4,7 +4,7 @@ The application uses Qt Quick and is built with qmake. The primary distribution 
 
 ## Requirements
 
-- Qt 6.5 or newer, including qmake and the QML, Quick, Multimedia, XML, SVG, and PrintSupport modules
+- Qt 6.8 or newer, including qmake and the QML, Quick, Multimedia, XML, SVG, and PrintSupport modules
 - A C++17 compiler and `make`
 - pkg-config, OpenCV, libcamera, and libgpiod development files
 - libgphoto2 development files

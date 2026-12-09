@@ -12,7 +12,9 @@ Tested cameras include USB webcams, Raspberry Pi Camera Modules v2/v3, and Canon
 
 ## Printers and display
 
-Photobooth supports standard printers through CUPS and Canon Selphy printers through [go-selphy-cp](https://github.com/saeugetier/go-selphy-cp). A touchscreen connected over HDMI is recommended. An I2C real-time clock is useful on Raspberry Pi systems for photo timestamps.
+Standard inkjet and laser printers are supported through CUPS. The tested Canon Selphy CP910 connects over Wi-Fi using [go-selphy-cp](https://github.com/saeugetier/go-selphy-cp). A fake-printer backend is available for testing, and printing can be disabled in the application settings.
+
+A touchscreen connected over HDMI is recommended. An I2C real-time clock is useful on Raspberry Pi systems for photo timestamps.
 
 ## Neural-network acceleration
 
@@ -48,4 +50,4 @@ The settings menu also supports a camera wake-up GPIO pulse for GPhoto2 cameras 
 
 ## Housing
 
-The enclosure and electronics are documented in the separate [photobooth_hardware repository](https://github.com/saeugetier/photobooth_hardware).
+The enclosure and electronics are documented in the separate [photobooth_hardware repository](https://github.com/saeugetier/photobooth_hardware). The example housing uses 8 mm plywood panels cut with a laser; the panel layout was generated with [boxes.py](https://www.festi.info/boxes.py/).

@@ -12,6 +12,12 @@ Open the Settings menu from the **Main Menu** or from the side panel during phot
 
 The Settings menu can enable or disable PIN protection, but it does not currently provide a PIN-change control. To change the PIN, update the `password` value manually. Treat the configuration file as sensitive and do not share it.
 
+## Photo management and system actions
+
+The **Photos** tab in Settings lets you choose the photo directory (`foldername`), copy saved JPEG photos and collages to a mounted removable drive or another directory, and delete images. Existing files with the same names at the copy destination are replaced. **Delete all photos** requires a five-second hold and removes matching image files from the active photo directory and its `collage` subdirectory; use it carefully.
+
+The **System** tab provides language and window-mode selection, template import from a removable drive, and controls to shut down, restart, or exit the application. Template files and their import location are described in [Collage templates](templates.md).
+
 ## `[Application]`
 
 | Key | Meaning and accepted values |

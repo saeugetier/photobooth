@@ -3,7 +3,7 @@ name: Publish Pages
 on:
   push:
     branches:
-      - develop
+      - 259-mkdocs
   workflow_dispatch:
 
 permissions:

@@ -3,7 +3,11 @@
 The application settings are stored in `qtbooth.conf`:
 
 ```text
+# Native build
 ~/.config/saeugetier/qtbooth.conf
+
+# Flatpak
+~/.var/app/io.github.saeugetier.photobooth/config/saeugetier/qtbooth.conf
 ```
 
 Configure the application through its internal **Settings** menu whenever possible; it saves the corresponding values to this file automatically. Use this reference when you need to inspect or manually correct the configuration. The file uses Qt's INI-style format, grouped under `[Application]` and `[Camera]`, and Boolean values are written as `true` or `false`. URL and path values can be serialized by Qt as `@Variant(...)`; change those through the application UI instead of editing the encoded value by hand.

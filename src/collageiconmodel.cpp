@@ -38,7 +38,7 @@ bool CollageIcon::parseXml(const QDomNode& node)
     if(element.elementsByTagName("printable").length() != 0)
     {
         QDomNode printableNode = element.elementsByTagName("printable").item(0);
-        mPrintable = (iconNode.toElement().text() == "true");
+        mPrintable = (printableNode.toElement().text() == "true");
     }
 
     return true;

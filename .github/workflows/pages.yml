@@ -41,12 +41,13 @@ jobs:
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./docs
-          destination: ./_site
+          destination: ./_jekyll_output
 
       - name: Add documentation under /manual/
         run: |
           mkdir -p ./_site/manual
-          cp -a ./site/. ./_site/manual/
+          cp -R ./_jekyll_output/. ./_site/
+          cp -R ./site/. ./_site/manual/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5

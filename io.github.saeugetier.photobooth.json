@@ -1,10 +1,12 @@
 {
     "app-id": "io.github.saeugetier.photobooth",
     "runtime": "org.kde.Platform",
-    "runtime-version": "6.9",
+    "runtime-version": "6.11",
     "sdk": "org.kde.Sdk",
     "command": "qtbooth",
-    "sdk-extensions": [ "org.freedesktop.Sdk.Extension.golang" ],
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.golang"
+    ],
     "build-options":
     {
         "append-path": "/usr/lib/sdk/golang/bin",
@@ -14,7 +16,6 @@
         },
         "strip": true
     },
-    "appstream-compose": false,
     "finish-args": [
         "--share=ipc",
         "--share=network",
@@ -45,6 +46,7 @@
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
                 "-DBUILD_TESTS=OFF",
                 "-DBUILD_PERF_TESTS=OFF",
                 "-DBUILD_DOCS=OFF",
@@ -57,6 +59,12 @@
                     "type": "archive",
                     "url": "https://github.com/opencv/opencv/archive/4.5.5.tar.gz",
                     "sha256": "a1cfdcf6619387ca9e232687504da996aaa9f7b5689986b8331ec02cb61d28ad"
+                },
+                {
+                    "type": "shell",
+                    "commands": [
+                        "sed -i 's/cmake_minimum_required(VERSION 2.8.12.2)/cmake_minimum_required(VERSION 3.5)/' cmake/OpenCVGenPkgconfig.cmake"
+                    ]
                 }
             ],
             "cleanup": [
@@ -86,7 +94,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/raspberrypi/libcamera.git",
-                    "tag": "v0.6.0+rpt20251202"
+                    "tag": "v0.6.0+rpt20251202",
+                    "commit": "f0e40f1c50bd0afe65727d6e407d0dcb42666ada"
                 },
                 {
                     "type": "patch",
@@ -104,8 +113,8 @@
                     "sources": [
                         {
                             "type": "file",
-                            "url": "https://files.pythonhosted.org/packages/69/59/b6fc2188dfc7ea4f936cd12b49d707f66a1cb7a1d2c16172963534db741b/flit_core-3.12.0.tar.gz",
-                            "sha256": "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2",
+                            "url": "https://files.pythonhosted.org/packages/d3/8b/0370578a456986d6995344967a479dd5c9d4e064681550c2a9594bb58b4a/flit_core-4.2.0.tar.gz",
+                            "sha256": "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460",
                             "x-checker-data": {
                                 "type": "pypi",
                                 "name": "flit-core"
@@ -113,8 +122,8 @@
                         },
                         {
                             "type": "file",
-                            "url": "https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz",
-                            "sha256": "722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698",
+                            "url": "https://files.pythonhosted.org/packages/38/9b/e422a865e1d5d57d0e509b4e0bf1c1a70a7f6382c29a5aa428df994c8bc8/markupsafe-3.0.4.tar.gz",
+                            "sha256": "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6",
                             "x-checker-data": {
                                 "type": "pypi",
                                 "name": "MarkupSafe"
@@ -194,7 +203,8 @@
                         {
                             "type": "git",
                             "url": "https://github.com/raspberrypi/libpisp.git",
-                            "tag": "v1.3.0"
+                            "tag": "v1.3.0",
+                            "commit": "9ba67e6680f03f31f2b1741a53e8fd549be82cbe"
                         }
                     ]
                 }
@@ -253,8 +263,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtvirtualkeyboard-everywhere-src-6.9.3.tar.xz",
-                    "sha256": "a1a0d5c91c9e7fe608867718c152272feae8560d920effa59c2c84b6dd415534"
+                    "url": "https://download.qt.io/official_releases/qt/6.11/6.11.3/submodules/qtvirtualkeyboard-everywhere-src-6.11.3.tar.xz",
+                    "sha256": "7c0ea4c6e05cc4d8225c862781efc78284d5f61809eedc405f37ea31acbb7478"
                 }
             ],
             "post-install": [
@@ -324,9 +334,6 @@
                         "AUTOMAKE=\"automake --foreign\" autoreconf -vfis"
                     ]
                 }
-            ],
-            "modules": [
-                "shared-modules/libusb/libusb.json"
             ]
         },
         {
@@ -341,7 +348,8 @@
                 {
                     "type": "git",
                     "url": "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git",
-                    "tag": "v2.2.1"
+                    "tag": "v2.2.1",
+                    "commit": "e2539f39118ba89e804451b0e60d3246b340326f"
                 }
             ]
         },

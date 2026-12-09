@@ -71,7 +71,7 @@ Item {
 
                 x: leftMargin + horzitontalSpacing
 
-                source: fileURL
+                source: model.fileUrl
                 sourceSize.height: 512
                 sourceSize.width: 512
                 fillMode: Image.PreserveAspectFit

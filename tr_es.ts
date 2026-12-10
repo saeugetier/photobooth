@@ -188,7 +188,7 @@
     <message>
         <location filename="src/gphotocamera.cpp" line="407"/>
         <source>Unable to capture frame</source>
-        <translation>No se pudo capturar el marco</translation>
+        <translation>No se pudo capturar el fotograma</translation>
     </message>
 </context>
 <context>

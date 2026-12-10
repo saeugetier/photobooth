@@ -718,7 +718,7 @@
     <message>
         <location filename="qml/SnapshotSettingsForm.ui.qml" line="266"/>
         <source>Background Filter</source>
-        <translation>Hintergrundfilter</translation>
+        <translation>Filtre d’arrière-plan</translation>
     </message>
     <message>
         <location filename="qml/SnapshotSettingsForm.ui.qml" line="300"/>

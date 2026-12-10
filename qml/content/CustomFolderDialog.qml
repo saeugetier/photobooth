@@ -14,6 +14,10 @@ Dialog {
     standardButtons: Dialog.NoButton
 
     property url currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+    property bool selectFiles: false
+    property url selectedFile: ""
+    onCurrentFolderChanged: root.selectedFile = ""
+    property var nameFilters: ["*"]
 
     signal canceled()
 
@@ -30,7 +34,7 @@ Dialog {
             spacing: 10
 
             Text {
-                text: qsTr("Select Folder")
+                text: root.selectFiles ? qsTr("Select File") : qsTr("Select Folder")
                 font.pixelSize: 20
                 Layout.alignment: Qt.AlignHCenter
             }
@@ -46,7 +50,6 @@ Dialog {
                     font.pixelSize: 14
                     onClicked: {
                         root.currentFolder = "file:///"
-                        folderModel.folder = root.currentFolder
                     }
                 }
 
@@ -67,7 +70,6 @@ Dialog {
                                 let segments = root.currentFolder.toString().replace("file://", "").split("/").filter(s => s.length > 0)
                                 let newPath = "/" + segments.slice(0, index + 1).join("/")
                                 root.currentFolder = "file://" + newPath
-                                folderModel.folder = root.currentFolder
 
                             }
                         }
@@ -161,29 +163,33 @@ Dialog {
                     id: folderModel
                     folder: currentFolder
                     showDirs: true
-                    showFiles: false
+                    showFiles: root.selectFiles
+                    nameFilters: root.nameFilters
                     sortField: FolderListModel.Name
                 }
 
                 delegate: Rectangle {
                     width: folderList.width
                     height: 48
-                    color: model.fileURL === currentFolder ? "#ddeeff" : "transparent"
+                    color: root.selectFiles && !model.fileIsDir && model.fileUrl === root.selectedFile ? "#ddeeff" : "transparent"
 
                     Text {
-                        text: fileName
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.left: parent.left
                         anchors.leftMargin: 12
                         font.pixelSize: 16
                         color: Material.foreground
+                        text: model.fileIsDir ? fileName + "/" : fileName
                     }
 
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            root.currentFolder = model.fileURL
-                            folderModel.folder = model.fileURL
+                            if (model.fileIsDir) {
+                                root.currentFolder = model.fileUrl
+                            } else if (root.selectFiles) {
+                                root.selectedFile = model.fileUrl
+                            }
                         }
                     }
                 }
@@ -195,6 +201,7 @@ Dialog {
 
                 Button {
                     text: "Select"
+                    enabled: !root.selectFiles || root.selectedFile.toString() !== ""
                     onClicked: {
                         root.accepted()
                         root.close()

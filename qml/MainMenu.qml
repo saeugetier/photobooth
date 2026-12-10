@@ -40,6 +40,14 @@ MainMenuForm {
         collageSelected()
     }
 
+    cameraButton.onClicked:
+    {
+        var icon = iconModel.getIcon(0)
+        selectedCollageName = icon.name
+        collageIsPrintable = icon.printable
+        collageSelected()
+    }
+
     galleryButton.onClicked:
     {
         galleryEnter()
@@ -49,6 +57,8 @@ MainMenuForm {
     {
         state = "IconNotSelected"
     }
+
+    logoImage.source: applicationSettings.logoPath
 
     imageSlider.model: folderModel //Utils.shuffle(folderModel)
 

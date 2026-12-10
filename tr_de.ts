@@ -12,12 +12,12 @@
 <context>
     <name>CameraSource</name>
     <message>
-        <location filename="qml/content/CameraSource.qml" line="244"/>
+        <location filename="qml/content/CameraSource.qml" line="253"/>
         <source>No camera found with the name: </source>
         <translation>Keine Kamera mit folgendem Namen gefunden: </translation>
     </message>
     <message>
-        <location filename="qml/content/CameraSource.qml" line="244"/>
+        <location filename="qml/content/CameraSource.qml" line="253"/>
         <source>No camera selected.</source>
         <translation>Keine Kamera ausgewählt.</translation>
     </message>
@@ -81,7 +81,7 @@
     <message>
         <location filename="qml/content/DelegateGalleryItem.qml" line="138"/>
         <source>Printer busy</source>
-        <translation>Drucker beschâftigt</translation>
+        <translation>Drucker beschäftigt</translation>
     </message>
     <message>
         <location filename="qml/content/DelegateGalleryItem.qml" line="180"/>
@@ -109,7 +109,7 @@
     <message>
         <location filename="qml/content/EffectList.qml" line="8"/>
         <source>Posterize</source>
-        <translation>Posterieren</translation>
+        <translation>Posterisieren</translation>
     </message>
     <message>
         <location filename="qml/content/EffectList.qml" line="9"/>
@@ -155,37 +155,38 @@
 <context>
     <name>GPhotoCameraWorker</name>
     <message>
-        <location filename="src/gphotocamera.cpp" line="116"/>
+        <location filename="src/gphotocamera.cpp" line="162"/>
+        <location filename="src/gphotocamera.cpp" line="191"/>
         <source>Camera %1 not found</source>
         <translation>Kamera %1 nicht gefunden</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="127"/>
+        <location filename="src/gphotocamera.cpp" line="202"/>
         <source>Port %1 not found</source>
         <translation>Anschluss %1 nicht gefunden</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="148"/>
+        <location filename="src/gphotocamera.cpp" line="223"/>
         <source>Failed to initialize camera: (Code %1) - %2</source>
         <translation>Fehler bei der Initialisierung der Kamera: (Code %1) - %2</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="216"/>
+        <location filename="src/gphotocamera.cpp" line="291"/>
         <source>Failed to capture image: (Code %1) - %2</source>
-        <translation>Fehler bei der Fotoaufnahme: (Code %1) - %2</translation>
+        <translation>Fehler beim Aufnehmen des Fotos: (Code %1) - %2</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="235"/>
+        <location filename="src/gphotocamera.cpp" line="310"/>
         <source>Failed to download image: (Code %1) - %2</source>
         <translation>Fehler beim Herunterladen des Fotos: (Code %1) - %2</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="254"/>
+        <location filename="src/gphotocamera.cpp" line="329"/>
         <source>Failed to get image data: (Code %1) - %2</source>
         <translation>Fehler beim Empfangen der Bilddaten: (Code %1) - %2</translation>
     </message>
     <message>
-        <location filename="src/gphotocamera.cpp" line="328"/>
+        <location filename="src/gphotocamera.cpp" line="407"/>
         <source>Unable to capture frame</source>
         <translation>Bild konnte nicht aufgenommen werden</translation>
     </message>
@@ -203,7 +204,7 @@
         <translation>Collagen</translation>
     </message>
     <message>
-        <location filename="qml/GalleryMenuForm.ui.qml" line="197"/>
+        <location filename="qml/GalleryMenuForm.ui.qml" line="207"/>
         <source>Exit</source>
         <translation>Zurück</translation>
     </message>
@@ -261,18 +262,18 @@
 <context>
     <name>SettingsMenu</name>
     <message>
-        <location filename="qml/SettingsMenu.qml" line="96"/>
+        <location filename="qml/SettingsMenu.qml" line="214"/>
         <source>Select Pictures Folder</source>
         <translation>Bilder Ordner auswählen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenu.qml" line="126"/>
+        <location filename="qml/SettingsMenu.qml" line="244"/>
         <source>Select Copy Pictures Folder</source>
         <translation>Ordner zum Kopieren auswählen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenu.qml" line="202"/>
-        <location filename="qml/SettingsMenu.qml" line="209"/>
+        <location filename="qml/SettingsMenu.qml" line="342"/>
+        <location filename="qml/SettingsMenu.qml" line="349"/>
         <source>Time: </source>
         <translation>Zeit: </translation>
     </message>
@@ -280,174 +281,244 @@
 <context>
     <name>SettingsMenuForm.ui</name>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="43"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="54"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="54"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="65"/>
         <source>Close Settings</source>
         <translation>Einstellungen schließen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="69"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="80"/>
         <source>Photos</source>
         <translation>Fotos</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="72"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="83"/>
         <source>Camera</source>
         <translation>Kamera</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="75"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="86"/>
         <source>Printer</source>
         <translation>Drucker</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="78"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="89"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="100"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="92"/>
+        <source>GPIO</source>
+        <translation>GPIO</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="114"/>
         <source>Photo Directory: </source>
         <translation>Foto Speicherort: </translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="112"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="126"/>
         <source>Browse</source>
         <translation>Auswählen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="118"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="132"/>
         <source>Copy photos to removable disk</source>
         <translation>Kopiere Fotos auf USB Stick</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="123"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="137"/>
         <source>Copy photos to custom location</source>
         <translation>Fotos zu beliebigem Ort kopieren</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="133"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="147"/>
         <source>Delete all photos</source>
         <translation>Alle Fotos löschen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="150"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="164"/>
         <source>Camera:</source>
         <translation>Kamera:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="164"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="180"/>
         <source>Mirror Camera:</source>
         <translation>Kamera spiegeln:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="177"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="193"/>
         <source>Snapshot Settings:</source>
         <translation>Schnappschuss Einstellungen:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="190"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="206"/>
         <source>Effect Popup:</source>
         <translation>Effekt Popup:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="203"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="219"/>
         <source>Camera Orientation:</source>
         <translation>Kamera Orientierung:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="215"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="231"/>
         <source>Landscape 0°</source>
         <translation>Landschaft 0°</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="218"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="234"/>
         <source>Portrait 90°</source>
         <translation>Portrait 90°</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="221"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="237"/>
         <source>Landscape 180°</source>
         <translation>Landschaft 180°</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="224"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="240"/>
         <source>Portrait 270°</source>
         <translation>Portrait 270°</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="234"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="250"/>
         <source>Neuroal Network Runtime</source>
         <translation>Neural Network Laufzeitumgebung</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="264"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="280"/>
         <source>Enable Printing:</source>
         <translation>Drucker aktivieren:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="278"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="294"/>
         <source>Printer:</source>
         <translation>Drucker:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="299"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="315"/>
         <source>Allow multiple prints:</source>
         <translation>Mehrere Drucke erlauben:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="319"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="335"/>
         <source>Print from Gallery:</source>
         <translation>Drucke aus der Galerie:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="342"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="358"/>
         <source>Enable Settings Password:</source>
         <translation>Aktiviere Einstellungspasswort:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="360"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="376"/>
         <source>Current Time:</source>
         <translation>Aktuelle Zeit:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="380"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="396"/>
         <source>Language:</source>
         <translation>Sprache:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="399"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="415"/>
         <source>Window Mode:</source>
         <translation>Fenster Modus:</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="416"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="432"/>
         <source>Copy layout templates from removable disk</source>
         <translation>Kopiere Vorlage von USB Stick</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="428"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="444"/>
         <source>Shutdown</source>
         <translation>Herunterfahren</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="435"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="451"/>
         <source>Restart</source>
         <translation>Neustart</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="443"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="459"/>
         <source>Exit Photobooth</source>
         <translation>Photobooth schließen</translation>
     </message>
     <message>
-        <location filename="qml/SettingsMenuForm.ui.qml" line="456"/>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="472"/>
         <source>Version: 1.0.0</source>
-        <translation></translation>
+        <translation>Version: 1.0.0</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="490"/>
+        <source>Enable GPIO:</source>
+        <translation>GPIO aktivieren:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="509"/>
+        <source>Board Preset:</source>
+        <translation>Board Preset:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="520"/>
+        <source>Raspberry Pi 3/4/5</source>
+        <translation>Raspberry Pi 3/4/5</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="521"/>
+        <source>Orange Pi 3B (RK3566)</source>
+        <translation>Orange Pi 3B (RK3566)</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="522"/>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="537"/>
+        <source>GPIO Chip:</source>
+        <translation>GPIO-Chip:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="555"/>
+        <source>LED Enable Line:</source>
+        <translation>LED-Aktivierungsleitung:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="573"/>
+        <source>LED Brightness Line:</source>
+        <translation>LED-Helligkeitsleitung:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="597"/>
+        <source>PWM Frequency (Hz):</source>
+        <translation>PWM-Frequenz (Hz):</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="617"/>
+        <source>Invert PWM:</source>
+        <translation>PWM invertieren:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="637"/>
+        <source>Enable Camera Wake-up:</source>
+        <translation>Kamerawakeup aktivieren:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="651"/>
+        <source>Camera Wake-up Line:</source>
+        <translation>Kamerawakeup-Leitung:</translation>
+    </message>
+    <message>
+        <location filename="qml/SettingsMenuForm.ui.qml" line="668"/>
+        <source>Wake-up Delay (ms):</source>
+        <translation>Wake-up-Verzögerung (ms):</translation>
     </message>
 </context>
 <context>
@@ -502,7 +573,7 @@
     </message>
     <message>
         <source>Delete all photos</source>
-        <translation type="vanished">Alls Fotos löschen</translation>
+        <translation type="vanished">Alle Fotos löschen</translation>
     </message>
     <message>
         <source>Camera:</source>
@@ -600,12 +671,12 @@
 <context>
     <name>SnapshotMenuForm.ui</name>
     <message>
-        <location filename="qml/SnapshotMenuForm.ui.qml" line="26"/>
+        <location filename="qml/SnapshotMenuForm.ui.qml" line="28"/>
         <source>Please Try Again</source>
         <translation>Bitte noch einmal probieren</translation>
     </message>
     <message>
-        <location filename="qml/SnapshotMenuForm.ui.qml" line="47"/>
+        <location filename="qml/SnapshotMenuForm.ui.qml" line="49"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>

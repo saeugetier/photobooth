@@ -1,7 +1,6 @@
 import QtQuick
 import QtMultimedia
 import QtQuick.Controls
-import QtQuick.Dialogs
 import Qt.labs.platform
 import QtQml
 import GPhotoCamera
@@ -14,7 +13,19 @@ SettingsMenuForm {
     property alias printerEnabled: form.switchPrinter
     property alias mirrorCamera: form.switchMirrorCamera
     property alias comboBoxCameraOrientation: form.comboBoxCameraOrientation
+    readonly property var neuralNetworkRuntimeModel: system.supportsRknn() ? [
+        { text: "ONNX Runtime", value: "ONNX" },
+        { text: "NCNN Runtime", value: "NCNN" },
+        { text: "NCNN Runtime (faster preview)", value: "NCNN_LOW_RES" },
+        { text: "RKNN Runtime", value: "RKNN" }
+    ] : [
+        { text: "ONNX Runtime", value: "ONNX" },
+        { text: "NCNN Runtime", value: "NCNN" },
+        { text: "NCNN Runtime (faster preview)", value: "NCNN_LOW_RES" }
+    ]
     signal exitSettings
+
+    comboBoxNeuralNetworkRuntime.model: neuralNetworkRuntimeModel
 
     comboWindowMode.currentIndex: applicationSettings.windowMode === Window.Maximized ? 0 : 1
 
@@ -115,6 +126,10 @@ SettingsMenuForm {
 
         // Neural network runtime
         var nnIndex = comboBoxNeuralNetworkRuntime.indexOfValue(applicationSettings.neuralNetworkRuntime)
+        if (nnIndex === -1)
+        {
+            nnIndex = comboBoxNeuralNetworkRuntime.indexOfValue("ONNX")
+        }
         comboBoxNeuralNetworkRuntime.currentIndex = nnIndex
 
         // Camera orientation
@@ -123,6 +138,7 @@ SettingsMenuForm {
 
         // GPIO settings
         initGpioControls()
+
     }
 
     // Board preset defaults
@@ -259,6 +275,42 @@ SettingsMenuForm {
         pictureFolderDialog.currentFolder = applicationSettings.foldername
         console.log("selecting pictures folder: " + pictureFolderDialog.currentFolder)
         pictureFolderDialog.open()
+    }
+
+    CustomFolderDialog {
+        id: logoFileDialog
+        title: qsTr("Select Logo")
+        selectFiles: true
+        nameFilters: ["*.png", "*.PNG", "*.svg", "*.SVG", "*.jpg", "*.JPG", "*.jpeg", "*.JPEG"]
+        currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+        anchors.centerIn: parent
+        width: parent.width - 100
+        height: parent.height - 100
+
+        onAccepted: function()
+        {
+            var target = filesystem.copyFileToDataDir(logoFileDialog.selectedFile, "logo")
+            if (target.toString() !== "")
+            {
+                // force reload when the file name stays the same
+                applicationSettings.logoPath = ""
+                applicationSettings.logoPath = target
+                applicationSettings.sync()
+            }
+        }
+    }
+
+    buttonSelectLogo.onClicked:
+    {
+        logoFileDialog.currentFolder = StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+        logoFileDialog.selectedFile = ""
+        logoFileDialog.open()
+    }
+
+    buttonClearLogo.onClicked:
+    {
+        applicationSettings.logoPath = ""
+        applicationSettings.sync()
     }
 
     buttonCopyPhotosCustomLocation.onClicked:

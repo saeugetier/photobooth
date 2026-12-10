@@ -1,6 +1,6 @@
 QT += qml quick multimedia concurrent xml svg printsupport multimedia-private network
 
-CONFIG += c++17 qml_debug
+CONFIG += c++20 qml_debug
 
 !contains(QT_CONFIG, no-pkg-config) {
     CONFIG += link_pkgconfig
@@ -42,7 +42,11 @@ QML_IMPORT_PATH =
 #else: unix:!android: target.path = /opt/$${TARGET}/bin
 #!isEmpty(target.path): INSTALLS += target
 
-TRANSLATIONS = "tr_de.ts"
+TRANSLATIONS = \
+    tr_de.ts \
+    tr_fr.ts \
+    tr_es.ts \
+    tr_it.ts
 
 DISTFILES += \
     android/AndroidManifest.xml \
@@ -94,6 +98,25 @@ DEFINES += GIT_CURRENT_TAG="$(shell git -C \""$$_PRO_FILE_PWD_"\" tag --points-a
 LIBS += -L"$$PWD/libs/onnxruntime/lib" -lonnxruntime
 LIBS += -L"$$PWD/libs/ncnn/lib" -lncnn
 LIBS += -lgphoto2 -lgphoto2_port
+
+# RKNN NPU support — only on AArch64 targets (RK3566/RK3568/RK3588 etc.)
+# always compiled for arm64 targets. Same binary is used for RaspberryPi and Orange Pi 3B.
+# Hardware capabilities are determined via device tree.
+contains(QT_ARCH, arm64) | contains(QT_ARCH, aarch64) {
+    DEFINES += HAS_RKNN
+
+    exists(/app/include) { INCLUDEPATH += /app/include }
+    exists($$PWD/libs/rknn/include) { INCLUDEPATH += $$PWD/libs/rknn/include }
+
+    # Ensure -L paths are added before -l so the linker can resolve librknnrt.
+    LIBS += -L"$$PWD/libs/rknn/lib"
+    exists(/app/lib) { LIBS += -L/app/lib }
+    exists(/app/lib64) { LIBS += -L/app/lib64 }
+    LIBS += -lrknnrt
+
+    SOURCES += src/yolo11segrknn.cpp
+    HEADERS += src/yolo11segrknn.h
+}
 
 # Flatpak runtime libraries are typically staged in /app/lib or /app/lib64.
 exists(/app/lib) {

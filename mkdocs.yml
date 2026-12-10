@@ -6,6 +6,7 @@ site_dir: site
 
 theme:
   variant: classic
+  logo: assets/photobooth.svg
   features:
     - navigation.sections
     - navigation.top

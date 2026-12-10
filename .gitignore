@@ -11,3 +11,5 @@ flatpak/.flatpak-builder
 models/*.bin
 models/*.param
 logs
+site/
+_site/

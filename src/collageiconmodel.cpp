@@ -65,7 +65,16 @@ CollageIconModel::CollageIconModel(QObject *parent) : QAbstractListModel(parent)
 
 void CollageIconModel::addIcon(const CollageIcon &icon)
 {
+    const bool visible = mShowPrintable || !icon.printable();
+    const int row = rowCount();
+    if(visible)
+        beginInsertRows(QModelIndex(), row, row);
     mIcons.append(icon);
+    if(visible)
+    {
+        endInsertRows();
+        emit rowCountChanged(rowCount());
+    }
 }
 
 int CollageIconModel::rowCount(const QModelIndex &parent) const
@@ -133,7 +142,15 @@ QHash<int, QByteArray> CollageIconModel::roleNames() const
 
 void CollageIconModel::clear()
 {
+    if(mIcons.isEmpty())
+        return;
+
+    const int previousCount = rowCount();
+    beginResetModel();
     mIcons.clear();
+    endResetModel();
+    if(previousCount != 0)
+        emit rowCountChanged(0);
 }
 
 QString CollageIconModel::getIconName(int index)
@@ -143,6 +160,13 @@ QString CollageIconModel::getIconName(int index)
 
     const CollageIcon &icon = mIcons[index];
     return icon.name();
+}
+
+QVariantMap CollageIconModel::getIcon(int row) const
+{
+    const QModelIndex modelIndex = index(row, 0);
+    return {{"name", data(modelIndex, NameRole)},
+            {"printable", data(modelIndex, PrintableRole)}};
 }
 
 bool CollageIconModel::showPrintable() const

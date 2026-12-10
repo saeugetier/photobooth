@@ -23,6 +23,7 @@ public:
     Q_INVOKABLE void copyLayoutFiles();
     Q_INVOKABLE QSize getImageSize(QString filename);
     Q_INVOKABLE QString getRemovableDrivePath();
+    Q_INVOKABLE QUrl copyFileToDataDir(const QUrl &source, const QString &baseName) const;
 protected:
     QFuture<void> m_copyFuture;
 signals:

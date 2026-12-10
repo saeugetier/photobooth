@@ -372,7 +372,7 @@ std::optional<Segmentation> buildSegmentation(const cv::Size &origSize,
     cv::Mat binaryMask;
     cv::threshold(resizedMask, binaryMask, 0.5, 255.0, cv::THRESH_BINARY);
     binaryMask.convertTo(binaryMask, CV_8U);
-    const int binaryNonZero = cv::countNonZero(binaryMask);
+    const int binaryNonZero = isSegDebugEnabled() && debugIndex < 5 ? cv::countNonZero(binaryMask) : 0;
 
     cv::Mat finalBinaryMask = cv::Mat::zeros(origSize, CV_8U);
     cv::Rect roi(seg.box.x, seg.box.y, seg.box.width, seg.box.height);

@@ -100,6 +100,8 @@ LIBS += -L"$$PWD/libs/ncnn/lib" -lncnn
 LIBS += -lgphoto2 -lgphoto2_port
 
 # RKNN NPU support — only on AArch64 targets (RK3566/RK3568/RK3588 etc.)
+# always compiled for arm64 targets. Same binary is used for RaspberryPi and Orange Pi 3B.
+# Hardware capabilities are determined via device tree.
 contains(QT_ARCH, arm64) | contains(QT_ARCH, aarch64) {
     DEFINES += HAS_RKNN
 

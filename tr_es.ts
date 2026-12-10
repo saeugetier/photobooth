@@ -214,7 +214,7 @@
     <message>
         <location filename="qml/ImagePreviewForm.ui.qml" line="84"/>
         <source>Accept</source>
-        <translation>Weiter</translation>
+        <translation>Aceptar</translation>
     </message>
     <message>
         <location filename="qml/ImagePreviewForm.ui.qml" line="93"/>

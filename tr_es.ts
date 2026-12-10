@@ -172,7 +172,7 @@
     </message>
     <message>
         <location filename="src/gphotocamera.cpp" line="291"/>
-        <source>Failed to capture image: (Code %1) - %2</source>
+        <source>Failed to capture image: (Code %1) - $2</source>
         <translation>No se pudo capturar la imagen: (Código %1) - %2</translation>
     </message>
     <message>

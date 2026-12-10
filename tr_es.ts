@@ -114,7 +114,7 @@
     <message>
         <location filename="qml/content/EffectList.qml" line="9"/>
         <source>Fish Eye</source>
-        <translation>Fischauge</translation>
+        <translation>Ojo de pez</translation>
     </message>
     <message>
         <location filename="qml/content/EffectList.qml" line="10"/>

@@ -237,7 +237,7 @@
     <message>
         <location filename="qml/MainMenuForm.ui.qml" line="188"/>
         <source>Back</source>
-        <translation>Zurück</translation>
+        <translation>Retour</translation>
     </message>
 </context>
 <context>

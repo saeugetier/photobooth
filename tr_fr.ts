@@ -673,7 +673,7 @@
     <message>
         <location filename="qml/SnapshotMenuForm.ui.qml" line="28"/>
         <source>Please Try Again</source>
-        <translation>Bitte noch einmal probieren</translation>
+        <translation>Veuillez réessayer</translation>
     </message>
     <message>
         <location filename="qml/SnapshotMenuForm.ui.qml" line="49"/>

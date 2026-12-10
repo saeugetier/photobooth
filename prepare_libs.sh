@@ -97,7 +97,7 @@ prepare_onnx() {
     mkdir -p "$extract_dir" "$target_dir/include" "$target_dir/lib"
 
     printf 'Downloading ONNX Runtime %s for %s...\n' "$version" "$arch"
-    curl --fail --location --retry 3 --output "$TEMP_DIR/$archive_name" "$archive_url"
+    curl --fail --location --proto '=https' --proto-redir '=https' --retry 3 --output "$TEMP_DIR/$archive_name" "$archive_url"
     tar -xzf "$TEMP_DIR/$archive_name" -C "$extract_dir" --strip-components=1
 
     [[ -f "$extract_dir/include/onnxruntime_c_api.h" ]] || die "ONNX Runtime archive is missing its headers"

@@ -86,7 +86,7 @@
     <message>
         <location filename="qml/content/DelegateGalleryItem.qml" line="180"/>
         <source>Overview</source>
-        <translation>Übersicht</translation>
+        <translation>Vue d’ensemble</translation>
     </message>
 </context>
 <context>

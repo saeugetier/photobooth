@@ -50,7 +50,7 @@
     <message>
         <location filename="qml/content/Countdown.qml" line="16"/>
         <source>Smile</source>
-        <translation>Sorride</translation>
+        <translation>Sorridi</translation>
     </message>
 </context>
 <context>

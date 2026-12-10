@@ -174,7 +174,7 @@ prepare_libgpiod() {
     if [[ ! -x "$source_dir/configure" ]]; then
         require_command autoreconf
         printf 'Generating the libgpiod configure script...\n'
-        (cd "$source_dir" && ./autogen.sh)
+        (cd "$source_dir" && NOCONFIGURE=1 ./autogen.sh)
     fi
 
     mkdir -p "$build_dir"

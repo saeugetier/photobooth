@@ -398,7 +398,7 @@
     <message>
         <location filename="qml/SettingsMenuForm.ui.qml" line="294"/>
         <source>Printer:</source>
-        <translation>Drucker:</translation>
+        <translation>Impresora:</translation>
     </message>
     <message>
         <location filename="qml/SettingsMenuForm.ui.qml" line="315"/>

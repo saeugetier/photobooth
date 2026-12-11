@@ -26,6 +26,7 @@ Item {
     property alias comboBoxPrinter: comboBoxPrinter
     property alias comboBoxCamera: comboBoxCamera
     property alias switchEnableSettingsPassword: switchEnableSettingsPassword
+    property alias buttonChangeSettingsPassword: buttonChangeSettingsPassword
     property alias versionText: labelVersionText.text
     property alias comboBoxCameraOrientation: comboBoxCameraOrientation
     property alias comboBoxNeuralNetworkRuntime: comboBoxNeuralNetworkRuntime
@@ -432,6 +433,11 @@ Item {
                             Switch {
                                 id: switchEnableSettingsPassword
                             }
+                        }
+
+                        Button {
+                            id: buttonChangeSettingsPassword
+                            text: qsTr("Change Settings PIN")
                         }
 
                         ToolSeparator {

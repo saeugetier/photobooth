@@ -8,6 +8,8 @@ Popup {
     id: passwordPopup
     modal: true
     property alias okButton: okButton
+    property alias cancelButton: cancelButton
+    property alias passwordLabel: label
     property alias passwordInput: passwordInput
     width: 800
     height: 350
@@ -36,6 +38,12 @@ Popup {
             id: okButton
             text: qsTr("Ok")
             highlighted: true
+        }
+
+        Button {
+            id: cancelButton
+            text: qsTr("Cancel")
+            visible: false
         }
 
         Item {

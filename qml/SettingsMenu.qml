@@ -25,6 +25,37 @@ SettingsMenuForm {
     ]
     signal exitSettings
 
+    buttonChangeSettingsPassword.onClicked: changePasswordPopup.open()
+
+    SettingsPasswordForm {
+        id: changePasswordPopup
+        anchors.centerIn: parent
+        width: Math.min(800, form.width - 20)
+        closePolicy: Popup.CloseOnEscape
+        passwordLabel.text: qsTr("New PIN:")
+        passwordInput.inputMethodHints: Qt.ImhDigitsOnly
+        passwordInput.validator: RegularExpressionValidator { regularExpression: /[0-9]+/ }
+        okButton.enabled: passwordInput.acceptableInput && passwordInput.text.length > 0
+        cancelButton.visible: true
+        cancelButton.onClicked: changePasswordPopup.close()
+        okButton.onClicked: changePasswordPopup.savePassword()
+        passwordInput.onAccepted: changePasswordPopup.savePassword()
+
+        onOpened: {
+            passwordInput.text = ""
+            passwordInput.forceActiveFocus()
+        }
+        onClosed: passwordInput.text = ""
+
+        function savePassword() {
+            if (!passwordInput.acceptableInput || passwordInput.text.length === 0)
+                return
+            applicationSettings.password = passwordInput.text
+            applicationSettings.sync()
+            close()
+        }
+    }
+
     comboBoxNeuralNetworkRuntime.model: neuralNetworkRuntimeModel
 
     comboWindowMode.currentIndex: applicationSettings.windowMode === Window.Maximized ? 0 : 1
